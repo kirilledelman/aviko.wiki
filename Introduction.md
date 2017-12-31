@@ -55,7 +55,29 @@ go.x = 150;
 go.y = 100;
 s.addChild( go );
 ```
-Here, we make a new game object, and store it in variable `go`. Then we make a new `RenderShape` object, with a parameter `SHAPE_CIRCLE` (which is a global constant). Then we set game object's `render` property to this object. Game object `go` will now use `rs` shape renderer for display. Then we set circle radius, and shape color to red (hexadecimal `0xFF0000`). Then we move `go` object to x, y coordinates of `150`, `100`.
+Here, we make a new `GameObject`, and store it in variable `go`. Then we make a new `RenderShape` object, with a parameter `SHAPE_CIRCLE` (which is a global constant). Then we set game object's `render` property to this object. Game object `go` will now use `rs` shape renderer for display. Then we set shape circle radius to `50`, and shape color to red (hexadecimal `0xFF0000`). Then we move `go` object to x, y coordinates of `150`, `100`.
 
+If you run Aviko again, you should see a red circle.
+
+Now, let's make this circle move with keyboard (if you're running this on Raspberry Pi, make sure a USB keyboard is plugged into it).
+
+Add the following:
+```
+go.update = function ( timePassed ){
+	if ( input.get( KEY_LEFT ) ) {
+		this.x -= 50 * timePassed;
+	} else if ( input.get( KEY_RIGHT ) ) {
+		this.x += 50 * timePassed;
+	}
+	if ( input.get( KEY_UP ) ) {
+		this.y -= 50 * timePassed;
+	} else if ( input.get( KEY_DOWN ) ) {
+		this.y += 50 * timePassed;
+	}
+};
+```
+Run this project again, and you should be able to move the circle around with keyboard arrow keys. Each frame, Aviko calls `update` function (if it exists) on each game object that's added to the scene. `timePassed` parameter is the number of seconds since last rendered frame. In this example, holding down arrow keys changes game object's `x` and `y` coordinates at the rate of 50 pixels per second.
+
+In Aviko, there are often multiple ways of accomplishing the same task. 
 
 
