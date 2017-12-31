@@ -33,14 +33,14 @@ Create a directory called `test` somewhere and make and edit a text file called 
 ```
 log( "Hello world!" );
 var s = new Scene();
-s.clearColor.set( 1, 1, 1 );
+s.backgroundColor = 0xFFFFFF;
 app.scene = s;
 ```
 Assuming you're in command prompt of Raspberry Pi, and Aviko executable has been copied to `/usr/local/bin`, change your current directory to the one you just created and run `aviko`. 
 
 You should see white screen. Hold `Escape` key on your keyboard for 2 seconds to exit. (If you're running this via ssh remote connection, you may have to press `Ctrl+C`, or hold `Escape` on a keyboard connected to Raspberry Pi to exit).
 
-In this example, we print a message, then create a new `Scene` object, and assign it to variable `s`. Then, we change scene background clear color to red, green, blue all set to `1`, which makes white. Then we set application's current scene to the one we just created, stored in variable `s`.
+In this example, we print a message, then create a new `Scene` object, and assign it to variable `s`. Then, we change scene background color to white (hexadecimal `0xFFFFFF`). Then we set application's current scene to the one we just created, stored in variable `s`. This scene with white background will run until exit.
 
 After Aviko exits, you should see _`Hello world!`_ printed on the console.
 
@@ -50,12 +50,12 @@ var go = new GameObject();
 var rs = new RenderShape( SHAPE_CIRCLE );
 go.render = rs;
 rs.radius = 50;
-rs.color.set( 1, 0, 0 );
+rs.color = 0xFF0000;
 go.x = 150;
 go.y = 100;
 s.addChild( go );
 ```
-Here, we make a new game object, stored in variable `go`. Then we make a new `RenderShape` with a global constant `SHAPE_CIRCLE`. Then we assign game object's `render` property to this 
+Here, we make a new game object, and store it in variable `go`. Then we make a new `RenderShape` object, with a parameter `SHAPE_CIRCLE` (which is a global constant). Then we set game object's `render` property to this object. Game object `go` will now use `rs` shape renderer for display. Then we set circle radius, and shape color to red (hexadecimal `0xFF0000`). Then we move `go` object to x, y coordinates of `150`, `100`.
 
 
 
