@@ -1,5 +1,4 @@
-# Aviko
-Aviko is a simple game engine for ARM platforms - Raspberry Pi and Orange Pi. It can also be compiled for MacOS.
+**Aviko** is a simple game engine for ARM platforms - Raspberry Pi and Orange Pi. It can also be compiled for MacOS.
 
 A father of two young boys, I wanted to make simple educational games they could play alongside RetroPie emulators. Unfortunately, none of the engines I looked at: Unreal, Unity, or Godot publish to ARM architecture used by the Raspberry Pi.
 
