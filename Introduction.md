@@ -15,20 +15,28 @@ In the game loop, each frame, Aviko:
 
 ## Architecture
 
-Aviko executable takes one optional argument - path to the base directory - where it expects to find `main.js` script. If you don't provide it, it will look for a subdirectory named `default` in the directory it was executed from. When you load textures and sounds, these will also be loaded from subdirectories starting in this folder.
+Aviko executable takes one optional argument - path to the **base directory** - where it expects to find `main.js` script. If you don't provide it, Aviko will look for it in the directory it was executed from. When you load textures, sounds, and other scripts, these will also be loaded from subdirectories starting in this folder.
 
 There are special global objects available anywhere in the script:
-* `app` : Application - lets you set current scene, read current game time, and change render resolution.
+* `app` : App - lets you set current scene, read current game time, and change render resolution.
 * `input`: Input - lets you read current state of keyboard and connected joysticks, receive events when joysticks are connected / disconnected.
 
 Each frame, Aviko renders and updates objects in current `app.scene`. These objects are organized in a parent/child hierarchy (like HTML elements). If you move an object, all of its children move with it.
 
-All the objects in the scene are instances of `GameObject` class. It has a number of properties and methods that let you manipulate its position, add and remove child objects, receive game events, and define how it's displayed, or animated. Scene object itself is also `GameObject`, with some extra properties for changing the camera view.
+All the objects in the scene are instances of `GameObject` class. It has a number of properties and methods that let you manipulate its position, add and remove child objects, receive game events, and define how it's displayed, or animated. Scene object itself is also `GameObject`, with some extras for changing the camera view, and physics properties.
 
-Making a game comes down to populating a scene with game objects, and reacting to user input.
+Making a game comes down to populating a scene with game objects, animating them, and reacting to user input. It's highly recommended to familiarize yourself with generic Javascript programming language to enjoy Aviko.
 
+## A Simple Example
 
-   
+Create a directory called `test` somewhere and create a plain text file called `main.js` inside it. Edit this file to add:
+```
+log( "Hello world!" );
+var s = new Scene();
+s.clearColor.set( 1, 1, 1 );
+app.scene = s;
+```
+Assuming you're in command prompt of Raspberry Pi, and aviko executable has been copied to `/usr/local/bin`,  `cd` into this directory you just created and run `aviko .` - this should execute aviko with current directory as 
 
 
 
