@@ -44,7 +44,7 @@ In this example, we print a message, then create a new `Scene` object, and assig
 
 After Aviko exits, you should see _`Hello world!`_ printed on the console.
 
-Now, let's make this more interesting. After the last line in `main.js`, add:
+Now, let's make this more interesting. After the last line in `main.js`, add below:
 ```
 var go = new GameObject();
 var rs = new RenderShape( SHAPE_CIRCLE );
@@ -78,6 +78,13 @@ go.update = function ( timePassed ){
 ```
 Run this project again, and you should be able to move the circle around with keyboard arrow keys. Each frame, Aviko calls `update` function (if it exists) on each game object that's added to the scene. `timePassed` parameter is the number of seconds since last rendered frame. In this example, holding down arrow keys changes game object's `x` and `y` coordinates at the rate of 50 pixels per second.
 
-In Aviko, there are often multiple ways of accomplishing the same task. 
+In Aviko, there are often multiple ways of accomplishing the same task. For example, you could have added listener functions for `keyDown` and `keyUp` events to global `input` object, instead. Or used physics engine (`Body` class), or animation (`Tween` class) to move this circle.
 
+## Learning Aviko
+
+The best way to learn Aviko is to read the rest of this documentation, and look and dissect included examples. I'm open to answering questions if you find yourself stuck. Please report any bugs using this GitHub repository "Issues" feature.
+
+## Thanks
+
+This wouldn't be possible without Jonathan Dearborn [SDL_gpu project](https://grimfang4.github.io/sdl-gpu/), and of course the [SDL2 Library](https://www.libsdl.org/). Big thanks to Erin Catto, the original creator of [Box2D](https://github.com/erincatto/Box2D), and the folks maintaining [LiquidFun](http://google.github.io/liquidfun/) branch of Box2D. Also, big thanks to Mozilla for making [Spidermonkey](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey) engine available as a scripting engine for everyone.
 
