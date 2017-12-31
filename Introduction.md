@@ -29,14 +29,33 @@ Making a game comes down to populating a scene with game objects, animating them
 
 ## A Simple Example
 
-Create a directory called `test` somewhere and create a plain text file called `main.js` inside it. Edit this file to add:
+Create a directory called `test` somewhere and make and edit a text file called `main.js`:
 ```
 log( "Hello world!" );
 var s = new Scene();
 s.clearColor.set( 1, 1, 1 );
 app.scene = s;
 ```
-Assuming you're in command prompt of Raspberry Pi, and aviko executable has been copied to `/usr/local/bin`,  `cd` into this directory you just created and run `aviko .` - this should execute aviko with current directory as 
+Assuming you're in command prompt of Raspberry Pi, and Aviko executable has been copied to `/usr/local/bin`, change your current directory to the one you just created and run `aviko`. 
+
+You should see white screen. Hold `Escape` key on your keyboard for 2 seconds to exit. (If you're running this via ssh remote connection, you may have to press `Ctrl+C`, or hold `Escape` on a keyboard connected to Raspberry Pi to exit).
+
+In this example, we print a message, then create a new `Scene` object, and assign it to variable `s`. Then, we change scene background clear color to red, green, blue all set to `1`, which makes white. Then we set application's current scene to the one we just created, stored in variable `s`.
+
+After Aviko exits, you should see _`Hello world!`_ printed on the console.
+
+Now, let's make this more interesting. After the last line in `main.js`, add:
+```
+var go = new GameObject();
+var rs = new RenderShape( SHAPE_CIRCLE );
+go.render = rs;
+rs.radius = 50;
+rs.color.set( 1, 0, 0 );
+go.x = 150;
+go.y = 100;
+s.addChild( go );
+```
+Here, we make a new game object, stored in variable `go`. Then we make a new `RenderShape` with a global constant `SHAPE_CIRCLE`. Then we assign game object's `render` property to this 
 
 
 
