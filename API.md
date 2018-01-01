@@ -1,20 +1,20 @@
 Below is the list of classes available to the script. See below for a description of each class, and see additional pages for API reference.
 
-* [App]() - global `app` object
-* [Input]() - global `input` object
-* [Controller]()
-* [Scene]()
-* [GameObject]()
-* [RenderShape]()
-* [RenderSprite]()
-* [RenderText]()
-* [Body]()
-* [BodyShape]()
-* [UI]()
-* [Tween]()
-* [Color]()
-* [Sound]()
-* [FloatVector]()
+* [App]() - Application (global `app` object)
+* [Input]() - Keyboard and joystick input (global `input` object)
+* [Controller]() - Plugged in joystick or gamepad
+* [Scene]() - Scene contains all visible game objects
+* [GameObject]() - Main container for in-game objects
+* [RenderShape]() - Class for rendering geometric shapes
+* [RenderSprite]() - Class for rendering textured sprites
+* [RenderText]() - Class for rendering text
+* [Body]() - Physical body simulation object
+* [BodyShape]() - Helps define of physical simulation objects
+* [UI]() - User interface helper
+* [Tween]() - Animates properties of other objects
+* [Color]() - Class for defining a color
+* [Sound]() - Plays single sounds and music
+* [FloatVector]() - Helper class for defining geometric points for RenderShape and BodyShape
 
 ## App
 
