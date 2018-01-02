@@ -26,7 +26,17 @@ There's a single global instance of `Input` class available everywhere in Aviko 
 
 ## Controller
 
-Instances of `Controller` are created when joysticks or gamepads are detected. 
+Controllers help abstract binding buttons and axis to named actions and directions. `Controller` objects are created when joysticks or gamepads are detected. Controllers configurations (bindings) are loaded automatically, and are saved on demand.
+
+## Scene
+
+Scene is the top-level container for all objects on the screen. It also has properties for changing currently visible viewport, and some physics simulation properties, such as gravity.
+
+## GameObject
+
+Game objects represent individual, independent units 
+
+
 
 
 
