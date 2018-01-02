@@ -12,6 +12,7 @@ Below is the list of classes available to the script. See below for a descriptio
 * [BodyShape]() - Helps define shape of physical simulation objects
 * [UI]() - User interface helper
 * [Tween]() - Animates properties of other objects
+* [Image]() - Can render GameObjects to texture using this class
 * [Color]() - Class for defining a color
 * [Sound]() - Plays single sounds and music
 * [FloatVector]() - Helper class for defining geometric points for RenderShape and BodyShape
@@ -30,11 +31,24 @@ Controllers help abstract binding buttons and axis to named actions and directio
 
 ## Scene
 
-Scene is the top-level container for all objects on the screen. It also has properties for changing currently visible viewport, and some physics simulation properties, such as gravity.
+Scene is the top-level container for all objects on the screen. It also has properties for changing currently visible viewport, and some physics simulation properties, such as gravity. Every frame, all objects that are part of the active scene receive `update` and `lateUpdate` events, which can be used to update the state of the game.
 
 ## GameObject
 
-Game objects represent individual, independent units 
+Game objects represent individual, independent actors in the game scene. They can be arranged in a hierarchy: moving a parent object will affect its descendents. Game objects can listen and react to a variety of events, be animated using Tweens, or attached to physical bodies. Setting game object's `.render' property to an instance of one of `Render___` classes lets you define how it's rendered on screen.
+
+## RenderShape
+
+`RenderShape` class makes GameObjects appear as simple geometric shapes: lines, circles, rectangles, polygons, etc. It provides various properties for changing shapes' parameters on the fly.
+
+## RenderSprite
+
+Makes game objects appear as images, including sliced sprite sheets (used [Free Tex Packer](http://free-tex-packer.com) "JSON hash" format.
+
+## RenderText
+
+Lets you render text, using any TTF font. Allows for some simple formatting (bold, italic, and up to 10 colors), and text alignment options. There's some support Javascript included in `demo/scripts/ui` folder for text input fields (as well as some other basic user interface elements).
+
 
 
 
