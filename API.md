@@ -10,6 +10,7 @@ Below is the list of classes available to the script. See below for a descriptio
 * [RenderText]() - Class for rendering text
 * [Body]() - Physical body simulation object
 * [BodyShape]() - Helps define shape of physical simulation objects
+* [Joint]() - Connects physical bodies together with constraints
 * [UI]() - User interface helper
 * [Tween]() - Animates properties of other objects
 * [Image]() - Can render GameObjects to texture using this class
@@ -35,7 +36,7 @@ Scene is the top-level container for all objects on the screen. It also has prop
 
 ## GameObject
 
-Game objects represent individual, independent actors in the game scene. They can be arranged in a hierarchy: moving a parent object will affect its descendents. Game objects can listen and react to a variety of events, be animated using Tweens, or attached to physical bodies. Setting game object's `.render' property to an instance of one of `Render___` classes lets you define how it's rendered on screen.
+Game objects represent individual, independent actors in the game scene. They can be arranged in a hierarchy: moving a parent object will affect its descendents. Game objects can listen and react to a variety of events, be animated using Tweens, or attached to physical bodies. Setting game object's `.render' property to an instance of one of `Render___` classes lets you define how it's rendered on screen. Setting game object's `.body` property to an instance of `Body` object, lets game object participate in physics simulation.
 
 ## RenderShape
 
@@ -49,6 +50,9 @@ Makes game objects appear as images, including sliced sprite sheets (used [Free 
 
 Lets you render text, using any TTF font. Allows for some simple formatting (bold, italic, and up to 10 colors), and text alignment options. There's some support Javascript included in `demo/scripts/ui` folder for text input fields (as well as some other basic user interface elements).
 
+## Body
+
+Define a 2D physics body, 
 
 
 
