@@ -47,7 +47,7 @@ After Aviko exits, you should see _`Hello world!`_ printed on the console.
 Now, let's make this more interesting. After the last line in `main.js`, add below:
 ```
 var go = new GameObject();
-var rs = new RenderShape( SHAPE_CIRCLE );
+var rs = new RenderShape( Shape.Circle );
 go.render = rs;
 rs.radius = 50;
 rs.color = 0xFF0000;
@@ -55,7 +55,7 @@ go.x = 150;
 go.y = 100;
 s.addChild( go );
 ```
-Here, we make a new `GameObject`, and store it in variable `go`. Then we make a new `RenderShape` object, with a parameter `SHAPE_CIRCLE` (which is a global constant). Then we set game object's `render` property to this object. Game object `go` will now use `rs` shape renderer for display. Then we set shape circle radius to `50`, and shape color to red (hexadecimal `0xFF0000`). Then we move `go` object to x, y coordinates of `150`, `100`.
+Here, we make a new `GameObject`, and store it in variable `go`. Then we make a new `RenderShape` object, with a parameter `Shape.Circle` (which is a global constant). Then we set game object's `render` property to this object. Game object `go` will now use `rs` shape renderer for display. Then we set shape circle radius to `50`, and shape color to red (hexadecimal `0xFF0000`). Then we move `go` object to x, y coordinates of `150`, `100`.
 
 If you run Aviko again, you should see a red circle.
 
@@ -64,14 +64,14 @@ Now, let's make this circle move with keyboard (if you're running this on Raspbe
 Add the following:
 ```
 go.update = function ( timePassed ){
-	if ( input.get( KEY_LEFT ) ) {
+	if ( input.get( Key.Left ) ) {
 		this.x -= 50 * timePassed;
-	} else if ( input.get( KEY_RIGHT ) ) {
+	} else if ( input.get( Key.Right ) ) {
 		this.x += 50 * timePassed;
 	}
-	if ( input.get( KEY_UP ) ) {
+	if ( input.get( Key.Up ) ) {
 		this.y -= 50 * timePassed;
-	} else if ( input.get( KEY_DOWN ) ) {
+	} else if ( input.get( Key.Down ) ) {
 		this.y += 50 * timePassed;
 	}
 };
