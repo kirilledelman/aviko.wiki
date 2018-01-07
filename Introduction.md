@@ -2,7 +2,7 @@ Aviko uses Javascript (Spidermonkey from Firefox 24) as a scripting language. It
 
 ## Game Loop
 
-When Aviko start running, it executes `main.js` script, and then starts the game loop, until the user holds down `ESCAPE` key for two seconds, or `quit()` is called.
+When Aviko start running, it executes `main.js` script, and then starts the game loop, until the user holds down `Escape` key for two seconds, or `quit()` is called.
 
 In the game loop, each frame, Aviko:
 * Updates all animations (that use `Tween` class)
