@@ -23,7 +23,7 @@ There are special global objects available anywhere in the script:
 
 Each frame, Aviko renders and updates objects in current `app.scene`. These objects are organized in a parent/child hierarchy (like HTML elements). If you move an object, all of its children move with it.
 
-All the objects in the scene are instances of `GameObject` class. It has a number of properties and methods that let you manipulate its position, add and remove child objects, receive game events, and define how it's displayed, or animated. Scene object itself is also `GameObject`, with some extras for changing the camera view, and physics properties.
+All the objects in the scene are instances of `GameObject` class. It has a number of properties and methods that let you manipulate its position, add and remove child objects, receive game events, and define how it's displayed, or animated. Scene itself is also `GameObject`, with some extras for changing the camera view, and physics properties.
 
 Making a game comes down to populating a scene with game objects, animating them, and reacting to user input. It's highly recommended to familiarize yourself with generic Javascript programming language to enjoy Aviko.
 
