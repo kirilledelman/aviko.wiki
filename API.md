@@ -20,7 +20,7 @@ Below is the list of classes available to the script. See below for a descriptio
 
 ## App
 
-There's a single global instance of `App` class available everywhere in Aviko script, called `app`. It represents running application, and has methods and properties for managing current scene, reading current time, and frame rate, changing render and display size and scaling. 
+There's a single global instance of `App` class available everywhere in Aviko script, called `app`. It represents running application, and has methods and properties for managing current scene, reading current time, and frame rate, changing render and display size and scaling. You can use it as a global object, and set/add properties to make them available anywhere in your project.
 
 ## Input
 
@@ -54,7 +54,21 @@ Lets you render text, using any TTF font. Allows for some simple formatting (bol
 
 Define a 2D physics body, 
 
+## BodyShape
 
+## Joint
+
+## UI
+
+## Tween
+
+## Image
+
+## Color
+
+## Sound
+
+## FloatVector
 
 
 
