@@ -28,11 +28,11 @@ There's a single global instance of `Input` class available everywhere in Aviko 
 
 ## Controller
 
-Controllers help abstract binding buttons and axis to named actions and directions. `Controller` objects are created when joysticks or gamepads are detected. Controllers configurations (bindings) are loaded automatically, and are saved on demand.
+Controllers help abstract binding buttons and axis to named actions and directions. `Controller` objects are created when joysticks or gamepads are detected. Controllers configurations (bindings of actions/directions to actual buttons and axis) are loaded automatically, and are saved on demand.
 
 ## Scene
 
-Scene is the top-level container for all objects on the screen. It also has properties for changing currently visible viewport, and some physics simulation properties, such as gravity. Every frame, all objects that are part of the active scene receive `update` and `lateUpdate` events, which can be used to update the state of the game.
+Scene is the top-level container for all objects on the screen. It has properties for changing currently visible viewport, and physics simulation properties, such as gravity. Every frame, all objects that are part of the scene hierarchy receive `update` and `lateUpdate` events, and then all scene objects are rendered.
 
 ## GameObject
 
