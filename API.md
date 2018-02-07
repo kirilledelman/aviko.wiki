@@ -1,7 +1,7 @@
 Below is the list of classes available to the script. See below for a description of each class, and see additional pages for API reference.
 
-* [App]() - Application (global `app` object)
-* [Input]() - Keyboard and joystick input (global `input` object)
+* [App]() - Application (global `App` object)
+* [Input]() - Keyboard and joystick input (global `Input` object)
 * [Controller]() - Plugged in joystick or gamepad
 * [Scene]() - Container for all visible game objects
 * [GameObject]() - Represents game objects in scene hierarchy
@@ -20,11 +20,11 @@ Below is the list of classes available to the script. See below for a descriptio
 
 ## App
 
-There's a single global instance of `App` class available everywhere in Aviko script, called `app`. It represents running application, and has methods and properties for managing current scene, reading current time, and frame rate, changing render and display size and scaling. You can use it as a global object, and set/add properties to make them available anywhere in your project.
+There's a single global instance available everywhere in Aviko script, called `App`. It represents running application, and has methods and properties for managing current scene, reading current time, and frame rate, changing render and display size and scaling. You can use it as a global object, and set/add properties to make them available anywhere in your project.
 
 ## Input
 
-There's a single global instance of `Input` class available everywhere in Aviko script, called `input`. It lets you read the state of any keyboard key, or connected joysticks' axis, hats, and buttons. You can add event listeners for various input-related events, including when a new `Controller` is connected or disconnected.
+There's a single global instance available everywhere in Aviko script, called `Input`. It lets you read the state of any keyboard key, or connected joysticks' axis, hats, and buttons. You can add event listeners for various input-related events, including when a new `Controller` is connected or disconnected.
 
 ## Controller
 
