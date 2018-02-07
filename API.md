@@ -36,7 +36,7 @@ Scene is the top-level container for all objects on the screen. It has propertie
 
 ## GameObject
 
-Game objects represent individual, independent actors in the game scene. They can be arranged in a hierarchy: moving a parent object will affect its children. Game objects can listen and react to a variety of events, be animated using Tweens, or attached to physical bodies. Setting game object's `.render' property to an instance of one of `Render___` classes lets you define how it's rendered on screen. Setting game object's `.body` property to an instance of `Body` object, lets game object participate in physics simulation. Setting `.ui` property to an instance of `UI` class lets object participate in user interface events.
+Game objects represent individual, independent actors in the game scene. They can be arranged in a hierarchy: moving a parent object will affect its children. Game objects can listen and react to a variety of events, be animated using Tweens, or attached to physical bodies. Setting game object's `.render` property to an instance of one of `Render___` classes lets you define how it's rendered on screen. Setting game object's `.body` property to an instance of `Body` object, lets game object participate in physics simulation. Setting `.ui` property to an instance of `UI` class lets object participate in user interface events.
 
 ## RenderShape
 
