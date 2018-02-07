@@ -4,19 +4,19 @@ Below is the list of classes available to the script. See below for a descriptio
 * [Input]() - Keyboard and joystick input (global `input` object)
 * [Controller]() - Plugged in joystick or gamepad
 * [Scene]() - Container for all visible game objects
-* [GameObject]() - Represents game objects
-* [RenderShape]() - Class for rendering geometric shapes
-* [RenderSprite]() - Class for rendering textured sprites
-* [RenderText]() - Class for rendering text
+* [GameObject]() - Represents game objects in scene hierarchy
+* [RenderShape]() - Renders geometric shapes
+* [RenderSprite]() - Renders textured sprites, and `Image` instances
+* [RenderText]() - Renders text
 * [Body]() - Physical body simulation object
-* [BodyShape]() - Helps define shape of physical simulation objects
+* [BodyShape]() - Defines shape of `Body` objects
 * [Joint]() - Connects physical bodies together with constraints
-* [UI]() - User interface helper
+* [UI]() - User interface controller
 * [Tween]() - Animates properties of other objects
-* [Image]() - Can render GameObjects to texture using this class
-* [Color]() - Class for defining a color
+* [Image]() - Renders GameObjects to texture
+* [Color]() - Defines a color
 * [Sound]() - Plays single sounds and music
-* [FloatVector]() - Helper class for defining geometric points for RenderShape and BodyShape
+* [FloatVector]() - Helper class for defining geometric points for `RenderShape` and `BodyShape`
 
 ## App
 
@@ -36,23 +36,23 @@ Scene is the top-level container for all objects on the screen. It has propertie
 
 ## GameObject
 
-Game objects represent individual, independent actors in the game scene. They can be arranged in a hierarchy: moving a parent object will affect its descendents. Game objects can listen and react to a variety of events, be animated using Tweens, or attached to physical bodies. Setting game object's `.render' property to an instance of one of `Render___` classes lets you define how it's rendered on screen. Setting game object's `.body` property to an instance of `Body` object, lets game object participate in physics simulation.
+Game objects represent individual, independent actors in the game scene. They can be arranged in a hierarchy: moving a parent object will affect its children. Game objects can listen and react to a variety of events, be animated using Tweens, or attached to physical bodies. Setting game object's `.render' property to an instance of one of `Render___` classes lets you define how it's rendered on screen. Setting game object's `.body` property to an instance of `Body` object, lets game object participate in physics simulation. Setting `.ui` property to an instance of `UI` class lets object participate in user interface events.
 
 ## RenderShape
 
-`RenderShape` class makes GameObjects appear as simple geometric shapes: lines, circles, rectangles, polygons, etc. It provides various properties for changing shapes' parameters on the fly.
+`RenderShape` renders GameObjects as simple geometric shapes: lines, circles, rectangles, polygons, etc. It provides various properties for changing shapes' parameters on the fly.
 
 ## RenderSprite
 
-Makes game objects appear as images, including sliced sprite sheets (used [Free Tex Packer](http://free-tex-packer.com) "JSON hash" format.
+Renders game objects as images, from textures in `png` or `jpg` format, or instances of `Image` class (which lets you render other objects to texture). RenderSprite supports sliced sprite sheets (used [Free Tex Packer](http://free-tex-packer.com) "JSON hash" format, as well as 9-slice texture stretching useful for drawing UI elements.
 
 ## RenderText
 
-Lets you render text, using any TTF font. Allows for some simple formatting (bold, italic, and up to 10 colors), and text alignment options. There's some support Javascript included in `demo/scripts/ui` folder for text input fields (as well as some other basic user interface elements).
+Renders text, using any TTF font. Allows for some simple inline formatting (bold, italic, and up to 10 colors), and text alignment options. There's some support Javascript included in `demo/scripts/ui` folder for text input fields (as well as some other basic user interface elements).
 
 ## Body
 
-Define a 2D physics body, 
+Defines a 2D physics body, as simulated by famous Box2D library (bundled with this project). `Body` object defines body mass, lets you read/modify velocity, and allows attaching joints which connect body to other bodies in different ways.
 
 ## BodyShape
 
