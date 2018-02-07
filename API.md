@@ -44,7 +44,7 @@ Game objects represent individual, independent actors in the game scene. They ca
 
 ## RenderSprite
 
-Renders game objects as images, from textures in `png` or `jpg` format, or instances of `Image` class (which lets you render other objects to texture). RenderSprite supports sliced sprite sheets (used [Free Tex Packer](http://free-tex-packer.com) "JSON hash" format, as well as 9-slice texture stretching useful for drawing UI elements.
+Renders game objects as images, from textures in `png` or `jpg` format, or instances of `Image` class (which lets you render other objects to texture). RenderSprite supports sliced sprite sheets using [Free Tex Packer](http://free-tex-packer.com) "JSON hash" format, as well as 9-slice texture stretching useful for drawing UI elements.
 
 ## RenderText
 
