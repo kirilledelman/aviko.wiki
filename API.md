@@ -52,13 +52,19 @@ Renders text, using any TTF font. Allows for some simple inline formatting (bold
 
 ## Body
 
-Defines a 2D physics body, as simulated by famous Box2D library (bundled with this project). `Body` object defines body mass, lets you read/modify velocity, and allows attaching joints which connect body to other bodies in different ways.
+Defines a 2D physics body, as simulated by Box2D library (bundled with this project). `Body` object defines body mass, lets you read/modify velocity, and allows attaching joints which connect body to other bodies in different ways.
 
 ## BodyShape
 
+Defines body shape, used by `Body` class to detect collision. Circles, rectangles, convex polygons, and line segments are supported. A single body can have multiple overlapping `BodyShape`s to define a complex shape, or create "sensor" areas (`.sensor` = true).
+
 ## Joint
 
+Joints connect two bodies together with a constraint. Revolute, Prismatic, Distance, Weld, and Mouse (for dragging objects with a cursor) joints are supported. Joints can be used to create hinges, elevators, rotating wheels etc.
+
 ## UI
+
+Provides support for implementing user interfaces. Setting `.ui` property of a game object to an instance of `UI` class allows it to receive events such as `mouseOver`/`mouseOut`, `click`, become focused (and receive keyboard input), etc. Aviko includes several generic UI helper scripts in `demo/scripts/ui`, to help adding things like text input fields or buttons.
 
 ## Tween
 
