@@ -18,10 +18,10 @@ In the game loop, each frame, Aviko:
 Aviko executable takes one optional argument - path to the **base directory** - where it expects to find `main.js` script. If you don't provide it, Aviko will look for it in the directory it was executed from. When you load textures, sounds, and other scripts, these will also be loaded from subdirectories starting in this folder.
 
 There are special global objects available anywhere in the script:
-* `app` : App - lets you set current scene, read current game time, and change render resolution.
-* `input`: Input - lets you read current state of keyboard and connected joysticks, receive events when joysticks are connected / disconnected.
+* `App` : set current scene, read current game time, and change render resolution.
+* `Input`: read current state of keyboard and connected joysticks, receive events when joysticks are connected / disconnected.
 
-Each frame, Aviko renders and updates objects in current `app.scene`. These objects are organized in a parent/child hierarchy (like HTML elements). If you move an object, all of its children move with it.
+Each frame, Aviko renders and updates objects in current `App.scene`. These objects are organized in a parent/child hierarchy (like HTML elements). If you move an object, all of its children move with it.
 
 All the objects in the scene are instances of `GameObject` class. It has a number of properties and methods that let you manipulate its position, add and remove child objects, receive game events, and define how it's displayed, or animated. Scene itself is also `GameObject`, with some extras for changing the camera view, and physics properties.
 
@@ -34,7 +34,7 @@ Create a directory called `test` somewhere and make and edit a text file called 
 log( "Hello world!" );
 var s = new Scene();
 s.backgroundColor = 0xFFFFFF;
-app.scene = s;
+App.scene = s;
 ```
 Assuming you're in command prompt of Raspberry Pi, and Aviko executable has been copied to `/usr/local/bin`, change your current directory to the one you just created and run `aviko`. 
 
@@ -64,14 +64,14 @@ Now, let's make this circle move with keyboard (if you're running this on Raspbe
 Add the following:
 ```
 go.update = function ( timePassed ){
-	if ( input.get( Key.Left ) ) {
+	if ( Input.get( Key.Left ) ) {
 		this.x -= 50 * timePassed;
-	} else if ( input.get( Key.Right ) ) {
+	} else if ( Input.get( Key.Right ) ) {
 		this.x += 50 * timePassed;
 	}
-	if ( input.get( Key.Up ) ) {
+	if ( Input.get( Key.Up ) ) {
 		this.y -= 50 * timePassed;
-	} else if ( input.get( Key.Down ) ) {
+	} else if ( Input.get( Key.Down ) ) {
 		this.y += 50 * timePassed;
 	}
 };
