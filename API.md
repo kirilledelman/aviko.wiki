@@ -80,10 +80,10 @@ Represents a color with red, green, blue, and alpha components. This class provi
 
 ## Sound
 
+Sound class instance plays a single sound in `wav`, `aiff`, `riff`, and `ogg` formats. `voc`, `mp3`, `midi`, `mod`, and `flac` formats are supported as "music" - meaning only one instance can play at a time. Sound can be paused/resumed, and volume and pan adjusted on the fly.
 
+## Vector
 
-## FloatVector
-
-
+Helper class for typed arrays. After Vector class is first initialized, it only accepts elements of its chosen class, which can be one of built-in types, such as `Number` or `String`, or Aviko classes, like `GameObject`, or `Color`. It's easily converted to and from regular Array, and supports a subset of its methods. When Vector is modified, it dispatches a notification event.
 
 
