@@ -16,7 +16,7 @@ Below is the list of classes available to the script. See below for a descriptio
 * [Image]() - Renders GameObjects to texture
 * [Color]() - Defines a color
 * [Sound]() - Plays single sounds and music
-* [FloatVector]() - Helper class for defining geometric points for `RenderShape` and `BodyShape`
+* [Vector]() - Array class that can hold values of a specific type
 
 ## App
 
@@ -32,7 +32,7 @@ Controllers help abstract binding buttons and axis to named actions and directio
 
 ## Scene
 
-Scene is the top-level container for all objects on the screen. It has properties for changing currently visible viewport, and physics simulation properties, such as gravity. Every frame, all objects that are part of the scene hierarchy receive `update` and `lateUpdate` events, and then all scene objects are rendered.
+Scene is the top-level container for all objects on the screen. It has properties for changing currently visible viewport, and physics simulation properties, such as gravity. Every frame, all objects that are part of the current scene hierarchy are updated, and then rendered.
 
 ## GameObject
 
@@ -44,7 +44,7 @@ Game objects represent individual, independent actors in the game scene. They ca
 
 ## RenderSprite
 
-Renders game objects as images, from textures in `png` or `jpg` format, or instances of `Image` class (which lets you render other objects to texture). RenderSprite supports sliced sprite sheets using [Free Tex Packer](http://free-tex-packer.com) "JSON hash" format, as well as 9-slice texture stretching useful for drawing UI elements.
+Renders game objects as images, from textures in `png` or `jpg` format, or instances of `Image` class (which let you render GameObjects to texture). RenderSprite supports sliced sprite sheets using [Free Tex Packer](http://free-tex-packer.com) "JSON hash" format, as well as 9-slice texture stretching useful for drawing UI elements.
 
 ## RenderText
 
@@ -56,7 +56,7 @@ Defines a 2D physics body, as simulated by Box2D library (bundled with this proj
 
 ## BodyShape
 
-Defines body shape, used by `Body` class to detect collision. Circles, rectangles, convex polygons, and line segments are supported. A single body can have multiple overlapping `BodyShape`s to define a complex shape, or create "sensor" areas (`.sensor` = true).
+Defines body shape, used by `Body` class to detect collision. Circles, rectangles, polygons, and line segments are supported. A single body can have multiple overlapping `BodyShape`s to define a complex shape, or create "sensor" areas (`.sensor` = true), which trigger collision events but don't affect body physics.
 
 ## Joint
 
@@ -64,15 +64,23 @@ Joints connect two bodies together with a constraint. Revolute, Prismatic, Dista
 
 ## UI
 
-Provides support for implementing user interfaces. Setting `.ui` property of a game object to an instance of `UI` class allows it to receive events such as `mouseOver`/`mouseOut`, `click`, become focused (and receive keyboard input), etc. Aviko includes several generic UI helper scripts in `demo/scripts/ui`, to help adding things like text input fields or buttons.
+Provides support for implementing user interfaces. Setting `.ui` property of a game object to an instance of `UI` class allows it to receive events such as `mouseOver`/`mouseOut` or `click`, become "focused" (and receive keyboard input), etc. UI class also allows game objects to be automatically positioned using various layout properties - useful for designing user interfaces. Aviko includes several generic/skinnable UI helper scripts in `demo/scripts/ui`, to help adding things like text input fields or buttons.
 
 ## Tween
 
+Allows animating any numerical property of an object over time. Multiple properties can be animated simultaneously (like x, y position, or r, g, b, a of a color). Tweens can be reversed, paused, restarted, and modified on the fly.
+
 ## Image
+
+Image class is a dynamic texture. GameObjects can be drawn to the image, and Image can be used as a texture by RenderSprite class. Image can be saved to disk in `png` format.
 
 ## Color
 
+Represents a color with red, green, blue, and alpha components. This class provides various convenience color conversion methods.
+
 ## Sound
+
+
 
 ## FloatVector
 
